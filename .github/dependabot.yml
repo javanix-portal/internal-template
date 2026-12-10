@@ -2,6 +2,17 @@
 #   - package-ecosystem: gradle
 #     directory: /backend
 #     schedule: {interval: weekly}
+#
+# An app that uses the portal's Java libraries (com.javanix.portal:*, a public Maven repository on GitHub Pages) also needs
+# this registry, with throw-away credentials, otherwise Dependabot fails the whole gradle update ("can't authenticate to a
+# private package registry"). The password is the organization's Dependabot secret PORTAL_LIBS_PASSWORD (any value):
+#   registries:
+#     portal-libs:
+#       type: maven-repository
+#       url: https://javanix-portal.github.io/shared-java-libs/maven
+#       username: public
+#       password: ${{secrets.PORTAL_LIBS_PASSWORD}}
+# and `registries: [portal-libs]` on the gradle entry. The same is in service-skills/.github/dependabot.yml.
 version: 2
 updates:
   - package-ecosystem: github-actions
