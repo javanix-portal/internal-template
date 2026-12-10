@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   gitleaks:
-    uses: javanix-portal/internal-ci/.github/workflows/gitleaks-scan.yml@main
+    uses: javanix-portal/internal-ci/.github/workflows/gitleaks-scan.yml@v1
