@@ -1,10 +1,11 @@
 # internal-template
 
 The baseline of every `javanix-portal` repository, as a GitHub **template repository**: `.github/CODEOWNERS`,
-`.github/dependabot.yml` (extend it with the project's ecosystems) and `.github/workflows/gitleaks.yml`, a caller of the shared
-workflow in [`internal-ci`](https://github.com/javanix-portal/internal-ci).
+`.github/dependabot.yml` (extend it with the project's ecosystems), `.github/workflows/gitleaks.yml`, a caller of the shared
+workflow in [`internal-ci`](https://github.com/javanix-portal/internal-ci), and a `CLAUDE.md` with the checklist of a new repository
+(releases, Dependabot, CI, branch protection) that stays in the new repository, so that both a person and Claude Code see it there.
 
-Create a repository: `internal-ci/scripts/new-repo.sh <name> [--public]` or "Use this template" on this page. Then follow
+Create a repository: `internal-ci/scripts/new-repo.sh <name> [--public] [--release <component>]` (`--release` also writes the files of the Release button) or "Use this template" on this page. Then follow
 [new-repository.md](https://github.com/javanix-portal/internal-ci/blob/main/docs/new-repository.md). A template is copied once:
 changing it does not change existing repositories.
 
