@@ -12,7 +12,16 @@
 #       url: https://javanix-portal.github.io/shared-java-libs/maven
 #       username: public
 #       password: ${{secrets.PORTAL_LIBS_PASSWORD}}
-# and `registries: [portal-libs]` on the gradle entry. The same is in service-skills/.github/dependabot.yml.
+# and `registries: [portal-libs]` on the gradle entry, plus a group so that identity, web and testkit (pinned together) arrive in one pull request:
+#     groups:
+#       portal-libs: {patterns: ['com.javanix.portal*']}      # first in the list: the first matching group wins
+# An app whose chart depends on portal-lib also gets
+#   - package-ecosystem: helm
+#     directory: /deploy/chart
+#     schedule: {interval: weekly}
+# (a values.yaml image with a digest in its tag, `tag: 1.28@sha256:...`, makes the helm updater fail: put it under `ignore` and bump it by hand).
+# The npm package @javanix-portal/widgets stays under `ignore`: GitHub Packages needs a token Dependabot does not have.
+# The same is in service-skills/.github/dependabot.yml.
 version: 2
 updates:
   - package-ecosystem: github-actions
