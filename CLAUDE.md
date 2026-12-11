@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 This repository was created from `javanix-portal/internal-template`. The baseline files are in `.github/`; the rules of the organization's CI,
-releases and Dependabot are in the `internal-ci` repository (https://github.com/javanix-portal/internal-ci, `CLAUDE.md` and `docs/`).
+releases and Renovate are in the `internal-ci` repository (https://github.com/javanix-portal/internal-ci, `CLAUDE.md` and `docs/`).
 Replace this file with the project's own, keeping the section below until the checklist is done.
 
 ## New repository checklist (delete when done)
@@ -12,9 +12,7 @@ Replace this file with the project's own, keeping the section below until the ch
    from `internal-ci/templates/release/` (the `tag` job only when the publish workflow starts on a tag); add `## [Unreleased]` to the
    changelog. Nothing to do at the organization level: the release GitHub App covers every repository. Never write a version or push a
    tag by hand.
-2. **Dependabot:** `.github/dependabot.yml` needs the project's ecosystems (one entry per directory with a manifest). A Gradle app using
-   `com.javanix.portal:*` also needs the `portal-libs` registry and group; an app whose chart depends on `portal-lib` needs the `helm`
-   entry (comments in that file).
+2. **Dependency updates:** `renovate.json` extends the shared config (`internal-ci/docs/renovate.md`); the Renovate app covers every repository, so nothing to add. A rule for one dependency goes into `internal-ci/default.json`.
 3. **CI:** an app calls `internal-ci/.github/workflows/app-ci.yml@v1` (guide `internal-ci/docs/app-ci.md`); never copy the gitleaks step.
 4. **Branch protection:** the required status checks are the names that really arrive (`ci / backend`, `gitleaks / scan`...).
 5. **LICENSE, README, CODEOWNERS:** the project's own.
